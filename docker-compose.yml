@@ -1,0 +1,16 @@
+# PostgreSQL local para el proyecto. Uso: docker compose up -d
+# Los valores coinciden con los de .env (PG_*).
+services:
+  postgres:
+    image: postgres:16
+    container_name: msp_emergencias_pg
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: msp_emergencias
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

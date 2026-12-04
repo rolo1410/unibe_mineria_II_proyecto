@@ -1,0 +1,10 @@
+# Apariencia del tablero: tema claro con los colores de la UNIB.E
+[theme]
+base = "light"
+primaryColor = "#00537b"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f8fb"
+textColor = "#1d2b33"
+
+[browser]
+gatherUsageStats = false

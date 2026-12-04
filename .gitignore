@@ -1,0 +1,39 @@
+# Datos y bases generadas (se reconstruyen con el pipeline; ver README)
+data/
+*.csv
+*.xlsx
+*.xls
+*.duckdb
+*.duckdb.wal
+*.parquet
+
+# Configuración local y secretos
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Estado de dlt (carga incremental)
+.dlt/
+
+# Entornos y cachés de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Herramientas de agentes y editores
+.claude/
+.agents/
+.vscode/
+.idea/
+
+# Sistema operativo
+.DS_Store
+
+# Enunciado del curso (no forma parte del código)
+Proyecto_Final_ADM.pdf
