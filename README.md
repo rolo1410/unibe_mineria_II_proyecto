@@ -4,7 +4,7 @@ Minería de 18,3 millones de atenciones de emergencia del Ministerio de Salud P�
 
 UNIB.E · Maestría en Big Data y Ciencia de Datos · Minería de Datos Avanzada.
 
-Integrante: Rolando Casigña
+Integrantes: Rolando Casigña, Kevin Motoche
 
 ## Arquitectura
 
