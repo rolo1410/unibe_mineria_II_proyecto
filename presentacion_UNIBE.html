@@ -103,6 +103,66 @@ ol.pasos.chicos span{font-size:.94rem}
 .nav{position:fixed;top:0;bottom:0;width:7vw;z-index:4;cursor:pointer}.nav.ant{left:0}.nav.sig{right:0}
 @media print{html,body{background:#fff;height:auto}#escena{position:static;max-height:none;height:auto;width:100%}
  .diapositiva{position:relative;opacity:1;aspect-ratio:16/9;page-break-after:always}.nav,#progreso,#notas{display:none}}
+#btn-resumen{position:absolute;left:50%;transform:translateX(-50%);bottom:.3rem;z-index:5;background:#fff;color:#00537b;border:1px solid #b9cbd5;border-radius:1rem;padding:.12rem .85rem;font-family:inherit;font-size:.78rem;font-weight:600;line-height:1.35;cursor:pointer}
+#btn-resumen:hover{background:#00537b;color:#fff;border-color:#00537b}
+#btn-resumen kbd,.res-cab kbd{font-family:inherit;font-size:.9em;border:1px solid currentColor;border-radius:.2rem;padding:0 .28rem;margin-left:.35rem;opacity:.75}
+#escena:has(.diapositiva.activa .portada) #btn-resumen{display:none}
+#resumen{position:absolute;inset:0;z-index:20;background:rgba(11,34,48,.66);display:none;align-items:center;justify-content:center}
+#resumen.abierto{display:flex}
+body.res-abierto .nav{pointer-events:none}
+.res-caja{width:75rem;height:41.5rem;background:#fff;border-radius:.6rem;border-top:.35rem solid #fbbb03;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 1rem 3rem rgba(0,0,0,.4)}
+.res-cab{background:linear-gradient(90deg,#003d5c,#00537b);color:#fff;padding:.6rem 1.3rem;display:flex;align-items:center;gap:1rem}
+.res-cab .seccion{color:#fbbb03;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600}
+.res-cab h2{margin:0;font-size:1.3rem;line-height:1.2;font-weight:700}
+.res-cab .ayuda{margin-left:auto;font-size:.8rem;color:#d6e6ee;white-space:nowrap}
+.res-cerrar{background:none;border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:.3rem;font-family:inherit;font-size:.85rem;font-weight:600;padding:.25rem .7rem;cursor:pointer}
+.res-cerrar:hover{background:#fff;color:#003d5c}
+.res-tabs{display:flex;gap:.25rem;padding:.5rem 1.3rem 0;background:#f4f8fb;border-bottom:1px solid #dbe5ea}
+.res-tabs button{font-family:inherit;font-size:.98rem;font-weight:600;border:0;background:none;color:#4a5b65;padding:.42rem 1rem .38rem;border-bottom:.25rem solid transparent;border-radius:.3rem .3rem 0 0;cursor:pointer}
+.res-tabs button[aria-selected="true"]{background:#fff;color:#003d5c;border-bottom-color:#fbbb03}
+.res-tabs button:focus-visible,.res-cerrar:focus-visible,#btn-resumen:focus-visible{outline:.15rem solid #fbbb03;outline-offset:.1rem}
+.res-panel{display:none;flex:1;min-height:0;overflow:auto;padding:.85rem 1.3rem .9rem;font-size:.95rem;line-height:1.36;flex-direction:column;gap:.6rem}
+.res-panel.activo{display:flex}
+.res-panel p{margin:0}
+.res-panel table{font-size:.92rem}
+.res-panel th{padding:.28rem .55rem;font-size:.86rem}
+.res-panel td{padding:.27rem .55rem}
+.res-panel td:first-child{white-space:nowrap}
+.res-panel code{font-size:.86em;white-space:nowrap}
+.res-panel .num{color:#00537b;font-weight:700;text-align:center;width:2rem}
+.res-capa{display:inline-block;color:#fff;font-weight:700;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;padding:.12rem .6rem;border-radius:1rem}
+.res-nota{background:#f4f8fb;border-left:.3rem solid #fbbb03;border-radius:.25rem;padding:.4rem .75rem;font-size:.92rem}
+.res-nota.azul{border-left-color:#00537b}
+.res-dos{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.res-enr{display:grid;grid-template-columns:1.25fr 1fr;gap:1.1rem;align-items:start}
+.res-panel h3{font-size:1.02rem;margin:0 0 .3rem}
+.res-panel ul{margin:0;padding-left:1.05rem}
+.res-panel li{margin-bottom:.26rem}
+.res-tecs{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;flex:1;min-height:0}
+.res-tec{background:#f4f8fb;border-top:.3rem solid #00537b;border-radius:.4rem;padding:.6rem .75rem;font-size:.87rem;line-height:1.33}
+.res-tec h3{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem;font-size:1.04rem}
+.res-tec h3 code{font-size:.72rem;font-weight:400}
+.res-tec li{margin-bottom:.3rem}
+.res-tec.foco{background:#fff7dc;border-top-color:#fbbb03;box-shadow:0 0 0 .12rem #fbbb03}
+.res-k{display:grid;grid-template-columns:31.5rem 1fr;gap:1rem;flex:1;min-height:0}
+.res-k-izq{display:flex;flex-direction:column;gap:.55rem;min-height:0}
+.res-k table{font-size:.86rem}
+.res-k th{font-size:.78rem;line-height:1.2;text-align:right;vertical-align:bottom;white-space:nowrap;padding:.28rem .45rem}
+.res-k th:first-child,.res-k td:first-child{text-align:center}
+.res-k th small{display:block;font-weight:400;font-size:.9em;opacity:.85}
+.res-k td{text-align:right;padding:.2rem .45rem;font-variant-numeric:tabular-nums}
+.res-k tr.elegido td{background:#fff7dc;font-weight:700;color:#003d5c;border-top:.12rem solid #fbbb03;border-bottom:.12rem solid #fbbb03}
+.res-k .res-nota li{margin-bottom:.18rem}
+#res-grafico-k{min-height:0;height:100%;width:100%}
+.res-fichas .res-tec{font-size:.83rem;line-height:1.28;padding:.45rem .75rem .5rem}
+.res-fichas dl{margin:0}
+.res-fichas dt{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#00537b;margin-top:.3rem}
+.res-fichas dd{margin:0}
+.res-fichas dd.pregunta{font-weight:600;color:#003d5c;font-size:.92rem;line-height:1.25}
+.res-fichas ol{margin:0;padding-left:1.05rem}
+.res-fichas ol li{margin-bottom:.08rem}
+.res-fichas dd.resultado{font-weight:600;color:#003d5c}
+@media print{#resumen,#btn-resumen{display:none!important}}
 </style><script>/**
 * plotly.js v4.1.1
 * Copyright 2012-2026, Plotly, Inc.
@@ -4155,7 +4215,217 @@ Cociente de localización: respiratorias en Tungurahua (1,60), traumatismos en S
   </div>
 </div>
 <div class="gracias">Gracias · ¿Preguntas?</div></div>
-<div class="pie"><span>Emergencias MSP 2021–2024 · Minería de Datos Avanzada</span><span>22 / 22</span></div></section></div>
+<div class="pie"><span>Emergencias MSP 2021–2024 · Minería de Datos Avanzada</span><span>22 / 22</span></div></section>
+<button id="btn-resumen" type="button" title="Resumen técnico: proceso, limpiezas, enriquecimientos, transformaciones, técnicas de minería y elección de k (tecla R; M abre las técnicas y K las métricas)">Resumen técnico<kbd>R</kbd></button>
+<div id="resumen" role="dialog" aria-modal="true" aria-labelledby="res-titulo">
+<div class="res-caja">
+  <div class="res-cab">
+    <div><div class="seccion">Resumen técnico · apoyo para preguntas</div><h2 id="res-titulo">Proceso, datos y decisiones del proyecto</h2></div>
+    <span class="ayuda">← → cambia de pestaña<kbd>Esc</kbd> cierra</span>
+    <button class="res-cerrar" type="button">Cerrar</button>
+  </div>
+  <div class="res-tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true">1 · Proceso</button>
+    <button type="button" role="tab" aria-selected="false">2 · Limpiezas</button>
+    <button type="button" role="tab" aria-selected="false">3 · Enriquecimientos</button>
+    <button type="button" role="tab" aria-selected="false">4 · Transformaciones</button>
+    <button type="button" role="tab" aria-selected="false">5 · Técnicas de minería</button>
+    <button type="button" role="tab" aria-selected="false">6 · Elección de k</button>
+  </div>
+
+  <div class="res-panel activo" role="tabpanel">
+    <p>El proyecto avanza por capas: cada una lee la anterior sin modificarla y deja su resultado en una base propia.</p>
+    <table>
+      <tr><th>Capa</th><th>Script</th><th>Qué se hace</th><th>Resultado</th></tr>
+      <tr><td><span class="res-capa" style="background:#6b7c86">Origen</span></td><td><code>data/</code></td><td>4 CSV del portal de datos abiertos del MSP, uno por año (2021–2024), con las mismas 16 columnas.</td><td>18.353.819 filas; 3,5 GB en texto.</td></tr>
+      <tr><td><span class="res-capa" style="background:#b0763c">Bronze</span></td><td><code>ingest.py</code></td><td>Ingesta incremental con dlt sobre DuckDB: recuerda nombre, tamaño y fecha de cada archivo y no lo reprocesa. Fija los tipos (código, fecha, edad), lee <code>NA</code> como nulo y agrega <code>anio</code> y <code>archivo_origen</code>.</td><td>Tabla cruda <code>emergencias_raw</code>, tal como llegan los datos.</td></tr>
+      <tr><td><span class="res-capa" style="background:#8d99ae">Silver</span></td><td><code>clean_and_rich.py</code></td><td>11 limpiezas y 10 columnas derivadas en una sola consulta SQL. El script se detiene si cambia el número de filas.</td><td>Tabla <code>emergencias_cleaned</code>: 28 columnas y las mismas 18.353.819 filas.</td></tr>
+      <tr><td><span class="res-capa" style="background:#fbbb03;color:#003d5c">Golden</span></td><td><code>golden.py</code> + 4 notebooks</td><td><code>golden.py</code> crea los agregados generales (indicadores anuales, cubo mensual, diagnósticos). Cada notebook de minería guarda sus resultados en su propio esquema.</td><td>34 tablas pequeñas en 5 esquemas: general, clustering, procesos, temporal y espacial.</td></tr>
+      <tr><td><span class="res-capa" style="background:#00537b">Almacén</span></td><td><code>cargar_postgres.py</code></td><td>Genera el script de creación de tablas, carga silver y golden en PostgreSQL, crea los índices y verifica que cada tabla tenga las mismas filas que el origen.</td><td>Base <code>msp_emergencias</code>: 6 esquemas y 35 tablas.</td></tr>
+      <tr><td><span class="res-capa" style="background:#003d5c">Decisión</span></td><td><code>presentacion.py</code></td><td>Tablero en Streamlit con Plotly que consulta PostgreSQL (DuckDB como respaldo).</td><td>6 pestañas, 20 visualizaciones y 8 recomendaciones.</td></tr>
+    </table>
+    <div class="res-dos">
+      <div class="res-nota"><b>Orden de ejecución.</b> <code>ingest.py</code> → <code>clean_and_rich.py</code> → <code>golden.py</code> → notebooks 01 a 04 → <code>cargar_postgres.py</code> → tablero. El notebook de procesos usa los grupos del de clustering.</div>
+      <div class="res-nota azul"><b>Por qué dos motores.</b> DuckDB procesa los 18,3 millones de filas en segundos en un solo equipo; PostgreSQL es el almacén de consulta del tablero.</div>
+    </div>
+  </div>
+
+  <div class="res-panel" role="tabpanel">
+    <table>
+      <tr><th>#</th><th>Limpieza</th><th>Qué se hizo</th><th>Dato de respaldo</th></tr>
+      <tr><td class="num">1</td><td>Duplicados exactos</td><td>Se marcan con <code>es_duplicado</code> (todas las copias menos la primera); no se borran.</td><td>1.045.342 filas (5,7 %)</td></tr>
+      <tr><td class="num">2</td><td>Edad en una sola unidad</td><td>Venía en años, meses, días u horas: todo pasa a <code>edad_anios</code> y se crea <code>grupo_etario</code>.</td><td>4 unidades → 1; 8 grupos</td></tr>
+      <tr><td class="num">3</td><td>Edades fuera de rango</td><td>Se marcan con <code>edad_fuera_de_rango</code>; las de más de 110 años quedan nulas y el resto se convierte a años.</td><td>17.290 valores</td></tr>
+      <tr><td class="num">4</td><td>Nulos</td><td>Las categorías sin dato pasan a la etiqueta <code>SIN DATO</code>; la edad sin dato queda nula.</td><td>Máximo 0,14 % por columna</td></tr>
+      <tr><td class="num">5</td><td>Códigos CIE-10</td><td>Se toma la categoría de 3 caracteres y se asigna capítulo y nombre.</td><td><code>A09</code> y <code>A09X</code> → <code>A09</code></td></tr>
+      <tr><td class="num">6</td><td>Texto del diagnóstico</td><td>Mayúsculas, sin punto final ni espacios invisibles.</td><td></td></tr>
+      <tr><td class="num">7</td><td>Espacios dobles</td><td>Se colapsan los espacios repetidos y los de los bordes en los textos.</td><td></td></tr>
+      <tr><td class="num">8</td><td>Tildes en establecimiento</td><td>Se quitan las tildes (se conserva la Ñ) y <code>Nº</code> pasa a <code>N.</code></td><td></td></tr>
+      <tr><td class="num">9</td><td>Etiquetas</td><td>Se unifican: <code>AÑO/S</code> → <code>ANIOS</code>, <code>ECUATORIANO/A</code> → <code>ECUATORIANA</code>.</td><td></td></tr>
+      <tr><td class="num">10</td><td>Columnas de fecha</td><td>Se derivan <code>mes</code>, <code>trimestre</code> y <code>dia_semana</code> (1 = lunes).</td><td>1.461 días, sin vacíos</td></tr>
+      <tr><td class="num">11</td><td>Tipos compactos</td><td>Enteros pequeños y categorías como ENUM para que la tabla ocupe menos.</td><td></td></tr>
+    </table>
+    <div class="res-dos">
+      <div class="res-nota"><b>No se pierde ninguna fila.</b> Los duplicados se marcan porque, sin identificador de atención, no se puede saber si son errores; cada análisis decide si los usa.</div>
+      <div class="res-nota azul"><b>Fuera de las 11.</b> Las 4 cargas masivas se corrigen en la serie temporal, no en la tabla. Los códigos <code>Z00</code> de 2023 se conservan y se excluyen solo de los porcentajes por causa.</div>
+    </div>
+  </div>
+
+  <div class="res-panel" role="tabpanel">
+    <div class="res-enr">
+      <div>
+        <h3>12 columnas añadidas a las 16 originales</h3>
+        <table>
+          <tr><th>Tema</th><th>Columnas</th><th>Para qué sirven</th></tr>
+          <tr><td>Trazabilidad</td><td><code>anio</code>, <code>archivo_origen</code></td><td>Saber de qué archivo viene cada fila; se agregan en la ingesta.</td></tr>
+          <tr><td>Tiempo</td><td><code>mes</code>, <code>trimestre</code>, <code>dia_semana</code></td><td>Patrones por día de la semana y por época del año.</td></tr>
+          <tr><td>Edad</td><td><code>edad_anios</code>, <code>grupo_etario</code>, <code>edad_fuera_de_rango</code></td><td>Comparar edades en una sola unidad y por 8 tramos, de «menor de 1» a «65 y más».</td></tr>
+          <tr><td>Diagnóstico</td><td><code>cie_categoria</code>, <code>cie_capitulo</code>, <code>cie_capitulo_nombre</code></td><td>Pasar de 12.293 códigos a 22 capítulos que sí se pueden comparar.</td></tr>
+          <tr><td>Calidad</td><td><code>es_duplicado</code></td><td>Incluir o excluir las copias exactas según el análisis.</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>Datos externos que se incorporaron</h3>
+        <ul>
+          <li><b>Capítulos CIE-10:</b> tabla de rangos que asigna cada categoría a su capítulo.</li>
+          <li><b>Límites geográficos:</b> provincias y cantones de geoBoundaries, para los mapas y la vecindad entre cantones.</li>
+          <li><b>Feriados nacionales 2021–2024:</b> para distinguir un día anómalo por feriado de otras anomalías.</li>
+        </ul>
+        <h3 style="margin-top:.7rem">Variables construidas para la minería</h3>
+        <ul>
+          <li><b>Perfil por establecimiento:</b> 15 variables, entre ellas la diversidad diagnóstica (entropía de Shannon).</li>
+          <li><b>Episodio:</b> identificador de caso reconstruido para la minería de procesos.</li>
+          <li><b>Cociente de localización:</b> peso de una causa en la provincia frente a su peso en el país.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="res-nota"><b>Limpieza y enriquecimiento van juntos.</b> Las 10 columnas derivadas se crean en la misma consulta que limpia los datos (<code>clean_and_rich.py</code>); las variables para la minería se construyen después, en cada notebook.</div>
+  </div>
+
+  <div class="res-panel" role="tabpanel">
+    <p>Cada técnica pide los datos en una forma distinta. Todas parten de la misma tabla limpia.</p>
+    <div class="res-tecs">
+      <div class="res-tec" data-tec="clustering">
+        <h3>Clustering <code>01_clustering</code></h3>
+        <ul>
+          <li><b>Agregar:</b> de 18,3 millones de atenciones a una fila por establecimiento, sin códigos Z.</li>
+          <li><b>Filtrar:</b> al menos 1.000 atenciones; quedan 265 establecimientos con el 99,7 % de las atenciones.</li>
+          <li><b>Construir 15 variables:</b> porcentajes, edad mediana y diversidad diagnóstica.</li>
+          <li><b>Logaritmo</b> del volumen anual, para que los hospitales muy grandes no dominen.</li>
+          <li><b>Escalamiento:</b> estandarización a media 0 y desviación 1 (<code>StandardScaler</code>).</li>
+          <li><b>PCA</b> a dos componentes, solo para dibujar; el modelo usa las 15 variables.</li>
+        </ul>
+      </div>
+      <div class="res-tec" data-tec="procesos">
+        <h3>Procesos <code>02_mineria_procesos</code></h3>
+        <ul>
+          <li><b>Registro de eventos:</b> actividad = estado del diagnóstico; tiempo = fecha de atención; caso = episodio.</li>
+          <li><b>Depurar:</b> sin «no aplica» ni «sin dato»; los repetidos del mismo día cuentan una vez. Quedan 15,8 millones de eventos.</li>
+          <li><b>Paciente aproximado:</b> mismo establecimiento, sexo, edad, nacionalidad, provincia de residencia y categoría CIE.</li>
+          <li><b>Llaves poco frecuentes:</b> 6 días o menos de atención al año; 9,1 millones de eventos.</li>
+          <li><b>Episodio:</b> atenciones separadas por 7 días o menos; 8,6 millones, 412.693 con reingreso.</li>
+        </ul>
+      </div>
+      <div class="res-tec" data-tec="temporal">
+        <h3>Temporal <code>03_mineria_temporal</code></h3>
+        <ul>
+          <li><b>Serie diaria</b> de atenciones (1.461 días) y series por causa: respiratorias, traumatismos e infecciosas.</li>
+          <li><b>Anomalías:</b> descomposición STL robusta y puntuación z con mediana y MAD; anómalo si |z| &gt; 6.</li>
+          <li><b>Cargas masivas:</b> 4 días con más del triple de lo esperado se reemplazan por la mediana del mismo día de la semana en las 3 semanas anteriores y posteriores.</li>
+          <li><b>Serie semanal</b> (208 semanas) para el pronóstico; las últimas 26 se reservan como prueba.</li>
+          <li>El total conserva los códigos Z: cada registro ocupó al servicio.</li>
+        </ul>
+      </div>
+      <div class="res-tec" data-tec="espacial">
+        <h3>Espacial <code>04_mineria_espacial</code></h3>
+        <ul>
+          <li><b>Unir con los mapas:</b> nombres de provincias y cantones en mayúsculas y sin tildes.</li>
+          <li><b>Indicadores relativos:</b> porcentajes y cociente de localización, sin códigos Z; no hay población por territorio.</li>
+          <li><b>Matriz origen-destino:</b> provincia de residencia frente a provincia de atención.</li>
+          <li><b>Filtrar:</b> cantones con al menos 1.000 atenciones; quedan 162.</li>
+          <li><b>Vecindad:</b> los 5 cantones más cercanos, en proyección UTM 17S, con pesos estandarizados por fila; 999 permutaciones.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="res-panel" role="tabpanel">
+    <div class="res-tecs res-fichas">
+      <div class="res-tec" data-tec="clustering">
+        <h3>Clustering <code>01_clustering</code></h3>
+        <dl>
+          <dt>Pregunta</dt><dd class="pregunta">¿Qué tipos de establecimientos hay según su demanda?</dd>
+          <dt>Técnica</dt><dd>K-Means (scikit-learn), contrastado con el clustering jerárquico de Ward.</dd>
+          <dt>Pasos</dt><dd><ol><li>Perfil de 15 variables para 265 establecimientos.</li><li>Estandarizar las variables.</li><li>K-Means con <i>k</i> de 2 a 10 y 50 inicios por valor.</li><li>Elegir <i>k</i> = 5 y nombrar cada grupo por su perfil promedio.</li></ol></dd>
+          <dt>Cómo se evaluó</dt><dd>Codo, silueta, Calinski-Harabasz, Davies-Bouldin y estabilidad entre semillas.</dd>
+          <dt>Resultado</dt><dd class="resultado">5 perfiles; el grupo 1 concentra el 71,5 % de las atenciones y tiene 34,7 % de diagnósticos presuntivos.</dd>
+          <dt>Límite</dt><dd>Silueta global de 0,20: la frontera entre los grupos 1 y 2 es gradual.</dd>
+        </dl>
+      </div>
+      <div class="res-tec" data-tec="procesos">
+        <h3>Procesos <code>02_mineria_procesos</code></h3>
+        <dl>
+          <dt>Pregunta</dt><dd class="pregunta">¿Qué pasa con el diagnóstico cuando el paciente regresa?</dd>
+          <dt>Técnica</dt><dd>pm4py: grafo de seguimiento directo (DFG), variantes e Inductive Miner.</dd>
+          <dt>Pasos</dt><dd><ol><li>Registro de eventos con 8,6 millones de episodios reconstruidos.</li><li>DFG y variantes sobre los 412.693 episodios con reingreso.</li><li>Días entre atenciones para cada transición.</li><li>Inductive Miner (ruido 0,2) y conformidad con el flujo esperado.</li></ol></dd>
+          <dt>Cómo se evaluó</dt><dd>Repetición de fichas en 30.000 episodios: aptitud 1,00; precisión 0,98. Conformidad: 90,2 %.</dd>
+          <dt>Resultado</dt><dd class="resultado">De los episodios que empiezan presuntivos y regresan, solo el 37,9 % termina con diagnóstico definido.</dd>
+          <dt>Límite</dt><dd>Sin identificador de paciente: se estima que el 62 % de los vínculos son reingresos reales.</dd>
+        </dl>
+      </div>
+      <div class="res-tec" data-tec="temporal">
+        <h3>Temporal <code>03_mineria_temporal</code></h3>
+        <dl>
+          <dt>Pregunta</dt><dd class="pregunta">¿Cuándo sube la demanda y se puede anticipar?</dd>
+          <dt>Técnica</dt><dd>Descomposición STL, puntuación z robusta y suavizado de Holt-Winters (statsmodels).</dd>
+          <dt>Pasos</dt><dd><ol><li>Serie diaria; anomalías con STL y puntuación z.</li><li>Corregir las 4 cargas masivas.</li><li>Patrones por día de la semana y por época del año.</li><li>Pronóstico semanal comparando 4 modelos.</li></ol></dd>
+          <dt>Cómo se evaluó</dt><dd>Últimas 26 semanas como prueba; MAE, RMSE, MAPE y MASE; validación con origen móvil en 4 cortes.</dd>
+          <dt>Resultado</dt><dd class="resultado">Holt-Winters es el mejor: MAPE de 3,1 % frente a 4,0 % del ingenuo estacional. El lunes es el día más cargado.</dd>
+          <dt>Límite</dt><dd>Solo hay 4 años y 2021 es atípico por la pandemia; no usa variables externas.</dd>
+        </dl>
+      </div>
+      <div class="res-tec" data-tec="espacial">
+        <h3>Espacial <code>04_mineria_espacial</code></h3>
+        <dl>
+          <dt>Pregunta</dt><dd class="pregunta">¿Dónde se concentra cada problema y forma zonas?</dd>
+          <dt>Técnica</dt><dd>Cociente de localización, matriz origen-destino, <i>I</i> de Moran y LISA (geopandas, libpysal, esda).</dd>
+          <dt>Pasos</dt><dd><ol><li>Unir los datos con los límites de provincias y cantones.</li><li>Cociente de localización por provincia y causa.</li><li>Flujos entre provincia de residencia y de atención.</li><li>Moran global y LISA en 162 cantones, con 5 vecinos.</li></ol></dd>
+          <dt>Cómo se evaluó</dt><dd>999 permutaciones para el valor <i>p</i>; sensibilidad con 3, 5, 8 y 10 vecinos.</dd>
+          <dt>Resultado</dt><dd class="resultado">Traumatismos: <i>I</i> = 0,43 (<i>p</i> = 0,001), con un foco de 13 cantones contiguos. Solo el 2,1 % se atiende fuera de su provincia.</dd>
+          <dt>Límite</dt><dd>Sin población por territorio: se mide la composición de la demanda, no la incidencia.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="res-panel" role="tabpanel">
+    <div class="res-k">
+      <div class="res-k-izq">
+        <table>
+          <tr><th>k</th><th>Inercia<small>codo</small></th><th>Silueta<small>↑ mejor</small></th><th>Calinski-H.<small>↑ mejor</small></th><th>Davies-B.<small>↓ mejor</small></th><th>Estabilidad<small>ARI, ↑ mejor</small></th><th>Grupo mayor<small>% de establ.</small></th></tr>
+          <tr><td>2</td><td>3.005</td><td>0,44</td><td>84,8</td><td>0,96</td><td>1,00</td><td>87,5 %</td></tr>
+          <tr><td>3</td><td>2.592</td><td>0,46</td><td>69,9</td><td>0,82</td><td>0,97</td><td>85,7 %</td></tr>
+          <tr><td>4</td><td>2.193</td><td>0,47</td><td>70,7</td><td>0,81</td><td>0,71</td><td>84,2 %</td></tr>
+          <tr class="elegido"><td>5</td><td>1.938</td><td>0,20</td><td>68,3</td><td>1,22</td><td>0,63</td><td>50,2 %</td></tr>
+          <tr><td>6</td><td>1.761</td><td>0,21</td><td>65,1</td><td>1,18</td><td>0,72</td><td>50,2 %</td></tr>
+          <tr><td>7</td><td>1.584</td><td>0,20</td><td>64,9</td><td>1,15</td><td>0,66</td><td>37,4 %</td></tr>
+          <tr><td>8</td><td>1.452</td><td>0,21</td><td>63,8</td><td>1,10</td><td>0,78</td><td>34,3 %</td></tr>
+          <tr><td>9</td><td>1.347</td><td>0,21</td><td>62,5</td><td>1,12</td><td>0,69</td><td>33,6 %</td></tr>
+          <tr><td>10</td><td>1.256</td><td>0,22</td><td>61,3</td><td>1,06</td><td>0,71</td><td>29,1 %</td></tr>
+        </table>
+        <div class="res-nota"><b>Por qué 5 y no el de mejor métrica.</b>
+          <ul>
+            <li><b>De 2 a 4:</b> silueta alta, pero más del 84 % de los establecimientos queda en un solo grupo.</li>
+            <li><b>5:</b> primer valor que divide ese bloque; el grupo mayor baja al 50 %.</li>
+            <li><b>6 o más:</b> ningún indicador mejora de forma apreciable; solo se fragmentan los grupos generales.</li>
+          </ul></div>
+        <div class="res-nota azul"><b>El costo de elegir 5.</b> Silueta global de 0,20. Por grupo (1 a 5): 0,22 · 0,07 · 0,40 · 0,52 · 0,82; la frontera entre los grupos 1 y 2 es gradual. Coincidencia con el método de Ward: ARI 0,68.</div>
+      </div>
+      <div id="res-grafico-k" role="img" aria-label="Seis gráficos de líneas, uno por indicador, para k de 2 a 10, con k = 5 resaltado. Los valores están en la tabla."></div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
 <div class="nav ant" title="Anterior"></div><div class="nav sig" title="Siguiente"></div>
 <div id="progreso"></div><div id="notas"></div>
 <script>
@@ -4194,4 +4464,97 @@ function ajustarFlujo(){ const g = document.getElementById('flujo');
 window.addEventListener('load', () => { const g = document.getElementById('flujo');
   g.on('plotly_click', ev => etapa(ev.points[0].pointNumber)); etapa(0); ajustarFlujo(); });
 window.addEventListener('resize', ajustarFlujo);
+</script>
+<script>
+// Resumen técnico: ventana emergente con el proceso, las limpiezas, los enriquecimientos, las transformaciones,
+// las técnicas de minería y la elección de k.
+(function () {
+  const caja = document.getElementById('resumen'), boton = document.getElementById('btn-resumen');
+  const tabs = [...caja.querySelectorAll('.res-tabs button')], paneles = [...caja.querySelectorAll('.res-panel')];
+  let pest = 0;
+  function mostrar(i) { pest = (i + tabs.length) % tabs.length;
+    tabs.forEach((b, k) => b.setAttribute('aria-selected', k === pest));
+    paneles.forEach((p, k) => p.classList.toggle('activo', k === pest));
+    if (pest === 5 && caja.classList.contains('abierto')) graficoK(); }
+  // Métricas de K-Means por número de grupos (mineria/01_clustering.ipynb, tabla clustering.metricas_k)
+  const KS = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const METRICAS = [
+    {n: 'Inercia (codo)', s: 'importa dónde deja de caer', d: 0, suf: '', pos: 'top right',
+     y: [3005.42, 2591.58, 2193.21, 1937.80, 1760.82, 1583.98, 1451.62, 1346.66, 1256.24]},
+    {n: 'Silueta', s: 'mayor es mejor', d: 2, suf: '', pos: 'top right',
+     y: [0.44, 0.46, 0.47, 0.20, 0.21, 0.20, 0.21, 0.21, 0.22]},
+    {n: 'Calinski-Harabasz', s: 'mayor es mejor', d: 1, suf: '', pos: 'top right',
+     y: [84.85, 69.93, 70.68, 68.33, 65.14, 64.91, 63.82, 62.46, 61.32]},
+    {n: 'Davies-Bouldin', s: 'menor es mejor', d: 2, suf: '', pos: 'top right',
+     y: [0.96, 0.82, 0.81, 1.22, 1.18, 1.15, 1.10, 1.12, 1.06]},
+    {n: 'Estabilidad (ARI)', s: 'mayor es mejor', d: 2, suf: '', pos: 'bottom center',
+     y: [1.00, 0.97, 0.71, 0.63, 0.72, 0.66, 0.78, 0.69, 0.71]},
+    {n: '% en el grupo más grande', s: 'menor = más repartidos', d: 1, suf: ' %', pos: 'top right',
+     y: [87.55, 85.66, 84.15, 50.19, 50.19, 37.36, 34.34, 33.58, 29.06]}];
+  const num = (v, d) => v.toLocaleString('de-DE', {minimumFractionDigits: d, maximumFractionDigits: d});
+  function graficoK() {
+    const g = document.getElementById('res-grafico-k');
+    if (!g.clientWidth || !window.Plotly) return;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize), f = rem * 0.74;
+    const trazas = [], layout = {
+      grid: {rows: 2, columns: 3, pattern: 'independent', xgap: 0.2, ygap: 0.36}, showlegend: false, separators: ',.',
+      margin: {l: rem * 2.3, r: rem * 1.4, t: rem * 2.6, b: rem * 2.3}, annotations: [], shapes: [],
+      font: {size: f, family: "system-ui, -apple-system, 'Segoe UI', sans-serif", color: '#4a5b65'},
+      paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', hoverlabel: {font: {size: f * 1.1}}};
+    METRICAS.forEach((m, i) => { const e = i ? String(i + 1) : '';
+      const lo = Math.min(...m.y), hi = Math.max(...m.y), aire = (hi - lo) * 0.2;
+      trazas.push({x: KS, y: m.y, xaxis: 'x' + e, yaxis: 'y' + e, type: 'scatter', mode: 'lines+markers+text', cliponaxis: false,
+        line: {color: '#00537b', width: 2.5},
+        marker: {size: KS.map(k => k === 5 ? Math.max(13, rem * 0.78) : Math.max(8, rem * 0.44)), opacity: 1,
+                 color: KS.map(k => k === 5 ? '#fbbb03' : '#00537b'), line: {color: '#003d5c', width: KS.map(k => k === 5 ? 2 : 0)}},
+        text: KS.map((k, j) => k === 5 ? '<b>' + num(m.y[j], m.d) + m.suf + '</b>' : ''), textposition: m.pos,
+        textfont: {size: f * 1.12, color: '#003d5c'},
+        customdata: m.y.map(v => num(v, m.d) + m.suf), hovertemplate: 'k = %{x}<br>' + m.n + ': <b>%{customdata}</b><extra></extra>'});
+      layout['xaxis' + e] = {tickvals: KS, showgrid: false, zeroline: false, linecolor: '#b9cbd5', fixedrange: true,
+        range: [1.5, 10.5], title: i > 2 ? {text: 'k (número de grupos)', font: {size: f}, standoff: rem * 0.3} : undefined};
+      layout['yaxis' + e] = {gridcolor: '#e3ebf0', zeroline: false, nticks: 5, fixedrange: true, automargin: true, range: [lo - aire, hi + aire]};
+      layout.shapes.push({type: 'line', xref: 'x' + e, yref: 'y' + e + ' domain', x0: 5, x1: 5, y0: 0, y1: 1, layer: 'below',
+        line: {color: '#fbbb03', dash: 'dash', width: 2}});
+      layout.annotations.push({xref: 'x' + e + ' domain', yref: 'y' + e + ' domain', x: 0, y: 1, xanchor: 'left', yanchor: 'bottom',
+        yshift: rem * 0.3, showarrow: false, align: 'left', font: {size: f * 1.1, color: '#003d5c'},
+        text: '<b>' + m.n + '</b><br><span style="color:#6b7c86;font-size:' + (f * 0.95) + 'px">' + m.s + '</span>'}); });
+    Plotly.react(g, trazas, layout, {displayModeBar: false, responsive: true}); }
+  window.addEventListener('resize', () => { if (caja.classList.contains('abierto') && pest === 5) requestAnimationFrame(graficoK); });
+  // Abre en la pestaña que corresponde a la diapositiva activa y resalta su técnica
+  function contexto() {
+    const s = document.querySelector('.diapositiva.activa .seccion');
+    const t = (s ? s.textContent : '').toLowerCase();
+    const tec = ['clustering', 'procesos', 'temporal', 'espacial'].find(x => t.includes(x)) || null;
+    caja.querySelectorAll('.res-tec').forEach(d => d.classList.toggle('foco', d.dataset.tec === tec));
+    const h = document.querySelector('.diapositiva.activa h2');
+    if (h && h.textContent.toLowerCase().includes('cuántos grupos')) return 5;
+    if (tec) return 4;
+    if (t.includes('calidad')) return 1;
+    if (t.includes('arquitectura') || t.includes('kdd')) return 0;
+    return null; }
+  function abrir(fija) { const c = contexto();
+    caja.classList.add('abierto'); document.body.classList.add('res-abierto');
+    mostrar(typeof fija === 'number' ? fija : (c === null ? pest : c)); caja.querySelector('.res-cerrar').focus(); }
+  function cerrar() { caja.classList.remove('abierto'); document.body.classList.remove('res-abierto'); boton.blur(); }
+  boton.onclick = () => abrir();
+  caja.querySelector('.res-cerrar').onclick = cerrar;
+  caja.addEventListener('click', e => { if (e.target === caja) cerrar(); });
+  tabs.forEach((b, k) => b.onclick = () => mostrar(k));
+  // En fase de captura: con la ventana abierta, las teclas no mueven las diapositivas
+  window.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const tecla = e.key.toLowerCase();
+    if (!caja.classList.contains('abierto')) {
+      if (tecla === 'r') { e.preventDefault(); e.stopImmediatePropagation(); abrir(); }
+      else if (tecla === 'k') { e.preventDefault(); e.stopImmediatePropagation(); abrir(5); }
+      else if (tecla === 'm') { e.preventDefault(); e.stopImmediatePropagation(); abrir(4); }
+      return; }
+    e.stopImmediatePropagation();
+    if (tecla === 'escape' || tecla === 'r') { e.preventDefault(); cerrar(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); mostrar(pest + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); mostrar(pest - 1); }
+    else if (['1', '2', '3', '4', '5', '6'].includes(e.key)) mostrar(+e.key - 1);
+    else if ([' ', 'PageDown', 'PageUp', 'Backspace', 'Home', 'End'].includes(e.key) && document.activeElement.tagName !== 'BUTTON') e.preventDefault();
+  }, true);
+})();
 </script></body></html>
